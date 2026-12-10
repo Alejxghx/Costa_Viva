@@ -14,17 +14,17 @@ Abre `http://localhost:5173`.
 
 ## Conectar Supabase
 
-1. En el proyecto Supabase `builder_day`, ejecuta [`supabase/setup.sql`](supabase/setup.sql) desde SQL Editor.
+1. En el proyecto Supabase **Alejxghx's Project** (`tytvvqbowexbkrtmitmc`), ejecuta [`supabase/setup.sql`](supabase/setup.sql) desde SQL Editor.
 2. En **Project Settings → API**, copia la URL del proyecto y su publishable key (o la clave `anon` heredada).
 3. Pega esos valores en `public/supabase-config.js`.
 
-La app leerá y escribirá `coastal_reports` usando la API REST de Supabase y guardará las fotos opcionales en el bucket `costa-viva-evidence`. El esquema habilita RLS, permite lectura ciudadana e inserciones pendientes sin recopilar datos personales. No pegues una `service_role` o una secret key en el cliente.
+La app lee y escribe `coastal_reports` usando la API REST de Supabase. El esquema habilita RLS, permite lectura ciudadana e inserciones pendientes sin recopilar datos personales. No se habilitan fotografías ni un bucket público. No pegues una `service_role` o una secret key en el cliente.
 
 Sin configuración, la app conserva los reportes nuevos en el dispositivo y muestra los datos iniciales con la etiqueta **DEMO**. No indica que estén publicados en Supabase.
 
 ## Firebase Hosting
 
-`firebase.json` y `.firebaserc` apuntan al proyecto Firebase `costa-viva-5d11e` (plan Spark). Cuando el repo esté conectado a Firebase Hosting, publica el contenido de `public/`. El despliegue no se ha ejecutado.
+`firebase.json` y `.firebaserc` apuntan al proyecto Firebase `costa-viva-1a1c7` (plan Spark). Hosting publica el contenido de `public/`.
 
 ## Reglas del Builder Day
 
