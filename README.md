@@ -14,7 +14,7 @@ Abre `http://localhost:5173`.
 
 ## Conectar Supabase
 
-1. En el proyecto `Costa Viva` de Supabase, ejecuta [`supabase/setup.sql`](supabase/setup.sql) desde SQL Editor.
+1. En el proyecto Supabase `builder_day`, ejecuta [`supabase/setup.sql`](supabase/setup.sql) desde SQL Editor.
 2. En **Project Settings → API**, copia la URL del proyecto y su publishable key (o la clave `anon` heredada).
 3. Pega esos valores en `public/supabase-config.js`.
 
