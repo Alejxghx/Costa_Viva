@@ -3,7 +3,9 @@
   "decisions": [
     "Use a calm coastal operations dashboard: deep marine blue, sea glass green, warm sand, and coral for urgent events.",
     "Keep the schematic shoreline map and incident queue together on wide screens; stack them on small screens.",
-    "Mark all starter incidents as demonstration data until the live Supabase project has been connected."
-  ]
+    "Mark all starter incidents as demonstration data until the live Supabase project has been connected.",
+    "Frontend stack: React 19, Vite, React Router, Framer Motion, and Lucide React; Supabase remains the live reports database.",
+    "Use restrained reveal and map-marker motion with reduced-motion support, a desktop navigation rail, and a compact mobile navigation."
+  ],
+  "stack": ["React", "Vite", "React Router", "Framer Motion", "Lucide React", "Supabase"]
 }
-

@@ -29,4 +29,3 @@ create policy "Anyone can submit a coastal report"
     status = 'pending' and source = 'citizen'
   );
 
-
