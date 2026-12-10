@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#123b42" />
+    <meta name="description" content="Costa Viva conecta a San Jacinto, San Alejo y San Clemente para informar y dar seguimiento a las incidencias costeras." />
+    <title>Costa Viva — Radar costero</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegación principal">
+        <a class="brand" href="#inicio" aria-label="Costa Viva, inicio">
+          <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 23.2c3.4-3.2 7.1-3.2 10.5 0s7.1 3.2 10.5 0 7.1-3.2 10.5 0M4.5 30c3.4-3.2 7.1-3.2 10.5 0s7.1 3.2 10.5 0 7.1-3.2 10.5 0"/><path d="M20 4.8c4.4 5.8 6.7 9.5 6.7 12.7a6.7 6.7 0 1 1-13.4 0c0-3.2 2.3-6.9 6.7-12.7Z"/></svg></span>
+          <span><strong>costa viva</strong><small>COMUNIDAD COSTERA</small></span>
+        </a>
+        <div class="workspace-label">PLATAFORMA CIUDADANA</div>
+        <nav class="side-nav">
+          <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌖</span><span>Radar costero</span><span class="nav-indicator"></span></button>
+          <button class="nav-link" data-view="reports"><span class="nav-icon">▤</span><span>Incidencias</span><span class="nav-count" id="nav-count">04</span></button>
+          <button class="nav-link" data-view="insights"><span class="nav-icon">◉</span><span>Puntos críticos</span></button>
+          <button class="nav-link" data-view="community"><span class="nav-icon">♧</span><span>Comunidades</span></button>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="coast-card">
+          <div class="coast-card-icon">↗</div>
+          <div><span>UN MISMO LITORAL</span><strong>3 comunidades<br />conectadas</strong></div>
+          <div class="coast-line"><i></i><i></i><i></i></div>
+        </div>
+        <button class="nav-link nav-help" data-action="help"><span class="nav-icon">?</span><span>Cómo funciona</span></button>
+        <div class="profile-mini"><span class="avatar">CV</span><span><strong>Red Costa Viva</strong><small>Participación abierta</small></span><span class="dots">···</span></div>
+      </aside>
+
+      <main class="main-content" id="inicio">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark small"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 23.2c3.4-3.2 7.1-3.2 10.5 0s7.1 3.2 10.5 0 7.1-3.2 10.5 0M4.5 30c3.4-3.2 7.1-3.2 10.5 0s7.1 3.2 10.5 0 7.1-3.2 10.5 0"/><path d="M20 4.8c4.4 5.8 6.7 9.5 6.7 12.7a6.7 6.7 0 1 1-13.4 0c0-3.2 2.3-6.9 6.7-12.7Z"/></svg></span><strong>costa viva</strong></div>
+          <div class="breadcrumb"><span>Manabí</span><b>/</b><strong>Radar costero</strong></div>
+          <div class="top-actions"><div class="sync-pill"><span class="sync-dot"></span><span id="sync-label">MODO DEMO</span></div><button class="icon-button" aria-label="Buscar" data-action="search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.2 4.2"/></svg></button><button class="avatar top-avatar" aria-label="Perfil">CV</button></div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="welcome-row">
+            <div><div class="eyebrow"><span class="eyebrow-rule"></span> PROTECCIÓN COSTERA · MANABÍ</div><h1>La costa se cuida<br class="mobile-break" /> <em>entre todos.</em></h1><p class="welcome-copy">Incidencias, señales y acciones locales en un solo lugar.</p></div>
+            <button class="primary-button report-open" data-action="new-report"><span>＋</span> Reportar incidencia</button>
+          </section>
+
+          <section class="metric-grid" aria-label="Resumen de incidencias">
+            <article class="metric-card"><div class="metric-top"><span>REPORTES REGISTRADOS</span><span class="metric-glyph">◌</span></div><div class="metric-value" id="metric-total">08</div><div class="metric-bottom"><span class="metric-note">En las tres comunidades</span><span class="metric-trend">↗</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span>EN SEGUIMIENTO</span><span class="metric-glyph coral">⌁</span></div><div class="metric-value" id="metric-pending">03</div><div class="metric-bottom"><span class="status-mini coral-text"><i></i> Requieren atención</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span>RESUELTAS</span><span class="metric-glyph green">✓</span></div><div class="metric-value" id="metric-resolved">05</div><div class="metric-bottom"><span class="status-mini green-text"><i></i> Acción comunitaria</span></div></article>
+            <article class="metric-card communities-metric"><div class="metric-top"><span>RED COMUNITARIA</span><span class="metric-glyph blue">✳</span></div><div class="metric-value">03<span class="metric-unit"> zonas</span></div><div class="metric-bottom"><span class="community-dots"><i></i><i></i><i></i></span><span class="metric-note">Jacinto · Alejo · Clemente</span></div></article>
+          </section>
+          <div class="demo-note" id="demo-note"><span>i</span> Datos de demostración · los reportes locales aparecerán aquí al publicarlos.</div>
+
+          <section class="dashboard-grid">
+            <div class="map-panel panel">
+              <div class="panel-heading map-heading">
+                <div><div class="panel-kicker"><span class="live-pulse"></span> RADAR DE INCIDENCIAS</div><h2>El litoral, en contexto</h2><p>Un mapa comunitario para ver lo que sucede cerca.</p></div>
+                <button class="select-button" id="community-filter" aria-label="Filtrar por comunidad"><span id="filter-label">Todas las zonas</span><span class="chevron">⌄</span><select id="filter-select" aria-label="Filtrar por comunidad"><option value="all">Todas las zonas</option><option value="San Jacinto">San Jacinto</option><option value="San Alejo">San Alejo</option><option value="San Clemente">San Clemente</option></select></button>
+              </div>
+              <div class="map-stage">
+                <div class="map-water-label">OCÉANO PACÍFICO <span>— 0° 35′ S</span></div>
+                <svg class="coast-map" viewBox="0 0 760 390" role="img" aria-label="Mapa esquemático de las comunidades San Jacinto, San Alejo y San Clemente">
+                  <defs>
+                    <pattern id="sandDots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#c3b993" opacity=".34"/></pattern>
+                    <pattern id="waterLines" width="62" height="24" patternUnits="userSpaceOnUse"><path d="M0 12c10-5 20-5 30 0s20 5 32 0" fill="none" stroke="#a5d6cf" stroke-width="1" opacity=".38"/></pattern>
+                  </defs>
+                  <path class="sea-shape" d="M0 0h760v390H0z"/><path class="sea-lines" d="M0 0h760v390H0z"/>
+                  <path class="land" d="M760 0v390H395c21-25 14-39 32-62 15-20 12-46 31-63 17-16 14-37 29-53 20-20 20-47 38-64 14-14 12-39 28-54 15-14 13-31 27-46 16-16 14-31 28-48Z"/>
+                  <path class="land-texture" d="M760 0v390H395c21-25 14-39 32-62 15-20 12-46 31-63 17-16 14-37 29-53 20-20 20-47 38-64 14-14 12-39 28-54 15-14 13-31 27-46 16-16 14-31 28-48Z"/>
+                  <path class="coast-edge" d="M395 390c21-25 14-39 32-62 15-20 12-46 31-63 17-16 14-37 29-53 20-20 20-47 38-64 14-14 12-39 28-54 15-14 13-31 27-46 16-16 14-31 28-48"/>
+                  <path class="river" d="M480 390c2-33-18-48-3-72 10-17 5-28-5-42m102 114c-8-23 3-38 20-51 13-10 11-25 3-36m-211 87c-9-22-3-43 13-58"/>
+                  <path class="road" d="M460 345c51-9 76-48 113-68 43-23 79-71 115-120M450 322c55-11 70-42 104-64 49-32 79-67 118-107"/>
+                  <path class="road-light" d="M468 351c51-9 76-48 113-68 43-23 79-71 115-120"/>
+                  <text class="terrain-label" x="620" y="340">CHARAPOTÓ</text><text class="terrain-label tiny" x="690" y="289">MANABÍ</text>
+                  <g id="map-pins"></g>
+                  <g class="town-dot" transform="translate(500 310)"><circle r="4"/><text x="14" y="4">SAN JACINTO</text><text class="town-sub" x="14" y="18">zona costera</text></g>
+                  <g class="town-dot" transform="translate(563 254)"><circle r="4"/><text x="14" y="4">SAN ALEJO</text><text class="town-sub" x="14" y="18">zona costera</text></g>
+                  <g class="town-dot" transform="translate(635 187)"><circle r="4"/><text x="14" y="4">SAN CLEMENTE</text><text class="town-sub" x="14" y="18">zona costera</text></g>
+                  <text class="map-scale" x="34" y="348">MAPA ESQUEMÁTICO · UBICACIONES APROXIMADAS</text>
+                  <g transform="translate(33 38)" class="compass"><circle r="18"/><path d="M0-10 4 3 0 0-4 3Z"/><text x="-3" y="-24">N</text></g>
+                </svg>
+                <div class="map-legend"><span><i class="legend-dot urgent"></i>Prioridad alta</span><span><i class="legend-dot watch"></i>En seguimiento</span><span><i class="legend-dot done"></i>Atendida</span></div>
+                <div class="map-controls"><button aria-label="Acercar" data-action="zoom-in">＋</button><button aria-label="Alejar" data-action="zoom-out">−</button><button aria-label="Ver todas las zonas" data-action="reset-map">⌖</button></div>
+              </div>
+              <div class="map-footer"><div class="map-footer-note"><span class="map-pin-icon">⌖</span><span><strong>3 comunidades</strong><small>Un territorio compartido, una mirada común</small></span></div><button class="text-action" data-view="reports">Ver incidencias <span>→</span></button></div>
+            </div>
+
+            <aside class="right-rail">
+              <section class="coastal-status panel">
+                <div class="panel-heading compact"><div><div class="panel-kicker">SEÑALES DEL LITORAL</div><h2>Condiciones costeras</h2></div><span class="source-tag">FUENTE OFICIAL</span></div>
+                <div class="status-placeholder"><div class="wave-icon"><svg viewBox="0 0 48 48"><path d="M5 18c5-5 10-5 15 0s10 5 15 0 6-3 8-1M4 27c5-5 10-5 15 0s10 5 15 0 7-3 10-1M8 36c4-4 8-4 12 0s8 4 12 0 7-3 10-1"/></svg></div><div><strong>Conecta los boletines</strong><p>Este espacio está listo para integrar avisos del INOCAR con su fecha y fuente.</p></div></div>
+                <div class="source-footer"><span class="source-dot"></span> Sin conexión a boletines en vivo <span class="source-time">DEMO</span></div>
+              </section>
+
+              <section class="attention-panel panel">
+                <div class="panel-heading compact"><div><div class="panel-kicker">PULSO COMUNITARIO</div><h2>Atención prioritaria</h2></div><span class="round-arrow">↗</span></div>
+                <div class="priority-summary"><span class="priority-number" id="priority-count">03</span><span>reportes<br /><strong>pendientes</strong></span><span class="priority-bar"><i></i></span></div>
+                <div class="priority-list" id="priority-list"></div>
+                <button class="outline-button" data-view="reports">Abrir mesa de seguimiento <span>→</span></button>
+              </section>
+
+              <section class="community-callout">
+                <div class="callout-art" aria-hidden="true"><span class="sun"></span><span class="call-wave w1"></span><span class="call-wave w2"></span><span class="call-wave w3"></span></div>
+                <div class="callout-copy"><span>VECINOS, TURISTAS Y COMERCIOS</span><strong>Tu mirada<br />también protege.</strong><button data-action="new-report">Compartir una observación <b>↗</b></button></div>
+              </section>
+            </aside>
+          </section>
+
+          <section class="incidents-section" id="incidencias">
+            <div class="section-head"><div><div class="panel-kicker">OBSERVACIONES DE LA COMUNIDAD <span class="section-demo">DEMO</span></div><h2>Lo que pasa cerca</h2></div><div class="section-tools"><label class="search-box"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.2 4.2"/></svg><input id="search-input" type="search" placeholder="Buscar incidencias" aria-label="Buscar incidencias" /></label><select id="category-filter" class="category-select" aria-label="Filtrar por categoría"><option value="all">Todas</option><option value="Oleaje">Oleaje</option><option value="Inundación">Inundación</option><option value="Infraestructura">Infraestructura</option><option value="Ambiente">Ambiente</option></select></div></div>
+            <div class="incident-grid" id="incident-grid"></div>
+            <div class="empty-state hidden" id="empty-state"><span>⌖</span><strong>No encontramos incidencias</strong><p>Prueba cambiando los filtros o registra una nueva observación.</p><button class="text-action" data-action="new-report">Crear reporte →</button></div>
+          </section>
+
+          <footer class="footer-note"><span>© 2026 COSTA VIVA</span><span>Participación ciudadana · San Jacinto · San Alejo · San Clemente</span><span><i></i> MÓDULO COMUNITARIO</span></footer>
+        </div>
+        <nav class="mobile-bottom-nav" aria-label="Navegación móvil"><button class="active" data-view="dashboard"><span>⌖</span>Radar</button><button data-view="reports"><span>▤</span>Incidencias</button><button data-action="new-report"><span>＋</span>Reportar</button><button data-view="community"><span>♧</span>Comunidad</button></nav>
+      </main>
+    </div>
+
+    <dialog class="report-dialog" id="report-dialog" aria-labelledby="dialog-title">
+      <form id="report-form" method="dialog">
+        <div class="dialog-head"><div><div class="panel-kicker">OBSERVACIÓN CIUDADANA</div><h2 id="dialog-title">Reporta lo que ves</h2><p>Comparte una incidencia para que la comunidad pueda darle seguimiento.</p></div><button type="button" class="close-button" data-action="close-dialog" aria-label="Cerrar">×</button></div>
+        <label class="field-label">¿Qué está pasando?<select name="category" required><option value="Oleaje">Oleaje o aguaje</option><option value="Inundación">Acumulación de agua</option><option value="Infraestructura">Vía o espacio público</option><option value="Ambiente">Basura o contaminación</option><option value="Otro">Otra observación</option></select></label>
+        <label class="field-label">Comunidad<select name="community" required><option>San Jacinto</option><option>San Alejo</option><option>San Clemente</option></select></label>
+        <label class="field-label">Resumen<input name="title" maxlength="90" placeholder="Ej. Acumulación de agua junto al malecón" required /></label>
+        <label class="field-label">Detalle<textarea name="description" rows="3" maxlength="500" placeholder="Describe lo que observaste y una referencia cercana…" required></textarea></label>
+        <label class="upload-box" for="report-photo"><span class="upload-icon">↥</span><span><strong>Añadir fotografía</strong><small>JPG, PNG o WEBP · hasta 8 MB</small><em id="file-name">Opcional</em></span><input id="report-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" /></label>
+        <div class="form-foot"><span><i class="privacy-mark">◌</i> No incluyas datos personales ni información sensible.</span><button class="primary-button" type="submit"><span>↗</span> Publicar reporte</button></div>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/supabase-config.js"></script>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
+
