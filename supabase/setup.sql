@@ -1,4 +1,4 @@
--- Costa Viva 2.0: base de incidencias públicas y evidencia fotográfica.
+-- Costa Viva 2.0: base pública de incidencias ciudadanas.
 -- Ejecuta una vez en el SQL Editor del proyecto Supabase builder_day.
 -- Solo se publica información ciudadana; no se almacenan nombres, correos ni teléfonos.
 
@@ -29,20 +29,4 @@ create policy "Anyone can submit a coastal report"
     status = 'pending' and source = 'citizen'
   );
 
-insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('costa-viva-evidence', 'costa-viva-evidence', true, 8388608, array['image/jpeg', 'image/png', 'image/webp'])
-on conflict (id) do update set
-  public = excluded.public,
-  file_size_limit = excluded.file_size_limit,
-  allowed_mime_types = excluded.allowed_mime_types;
-
-drop policy if exists "Public can view report evidence" on storage.objects;
-create policy "Public can view report evidence"
-  on storage.objects for select to anon, authenticated
-  using (bucket_id = 'costa-viva-evidence');
-
-drop policy if exists "Public can add report evidence" on storage.objects;
-create policy "Public can add report evidence"
-  on storage.objects for insert to anon, authenticated
-  with check (bucket_id = 'costa-viva-evidence');
 
