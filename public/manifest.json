@@ -1,0 +1,11 @@
+{
+  "name": "Costa Viva — Radar costero",
+  "short_name": "Costa Viva",
+  "description": "Participación ciudadana para comunidades costeras de Manabí.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f4ee",
+  "theme_color": "#123b42",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
+
