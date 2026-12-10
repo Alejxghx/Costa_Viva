@@ -25,7 +25,7 @@ let mapZoom = 1;
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const hasSupabase = () => /^https:\/\//.test(CONFIG.url || "") && (CONFIG.publishableKey || "").length > 10;
-const authHeaders = () => ({ apikey: CONFIG.publishableKey, Authorization: `Bearer ${CONFIG.publishableKey}` });
+const authHeaders = () => ({ apikey: CONFIG.publishableKey });
 
 function safe(value) {
   return String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
