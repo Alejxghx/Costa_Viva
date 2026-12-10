@@ -1,5 +1,5 @@
 -- Costa Viva 2.0: base de incidencias públicas y evidencia fotográfica.
--- Ejecuta una vez en el SQL Editor del proyecto Supabase de Costa Viva.
+-- Ejecuta una vez en el SQL Editor del proyecto Supabase builder_day.
 -- Solo se publica información ciudadana; no se almacenan nombres, correos ni teléfonos.
 
 create table if not exists public.coastal_reports (
