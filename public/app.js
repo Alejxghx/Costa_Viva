@@ -305,9 +305,7 @@ async function submitReport(event) {
   const formData = new FormData(form);
   const title = String(formData.get("title") || "").trim();
   const description = String(formData.get("description") || "").trim();
-  const file = formData.get("photo");
-  const fileError = validatePhoto(file);
-  if (fileError) { $("#form-status").textContent = fileError; return; }
+  const file = null;
   if (!title || !description) { $("#form-status").textContent = "Completa el resumen y el detalle de la incidencia."; return; }
 
   const submit = $("button[type='submit']", form);
@@ -352,7 +350,6 @@ async function submitReport(event) {
   $("#demo-note").classList.toggle("hidden", submittedToCloud);
   render();
   form.reset();
-  $("#file-name").textContent = "Opcional";
   if (submittedToCloud) {
     $("#report-dialog").close();
     showToast("Reporte publicado en Supabase. La comunidad ya puede consultarlo.");
@@ -402,11 +399,6 @@ $("#filter-select").addEventListener("change", (event) => {
 $("#category-filter").addEventListener("change", render);
 $("#search-input").addEventListener("input", render);
 $("#report-form").addEventListener("submit", submitReport);
-$("#report-photo").addEventListener("change", (event) => {
-  const file = event.target.files?.[0];
-  $("#file-name").textContent = file ? safe(file.name) : "Opcional";
-  $("#form-status").textContent = validatePhoto(file);
-});
 $("#report-dialog").addEventListener("click", (event) => {
   if (event.target === event.currentTarget) event.currentTarget.close();
 });
