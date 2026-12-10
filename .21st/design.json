@@ -1,0 +1,9 @@
+{
+  "project": "Costa Viva 2.0",
+  "decisions": [
+    "Use a calm coastal operations dashboard: deep marine blue, sea glass green, warm sand, and coral for urgent events.",
+    "Keep the schematic shoreline map and incident queue together on wide screens; stack them on small screens.",
+    "Mark all starter incidents as demonstration data until the live Supabase project has been connected."
+  ]
+}
+
