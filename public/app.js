@@ -189,12 +189,26 @@ function renderPriority(items) {
   $(".priority-bar i").style.width = `${Math.max(8, Math.round(pending.length / max * 100))}%`;
 }
 
+function renderInsights() {
+  const communities = ["San Jacinto", "San Alejo", "San Clemente"];
+  const grid = $("#insight-grid");
+  grid.innerHTML = communities.map((community, index) => {
+    const items = reports.filter((item) => item.community === community);
+    const pending = items.filter((item) => statusClass(item.status) !== "done").length;
+    const high = items.filter((item) => item.priority === "urgent").length;
+    const ratio = items.length ? Math.round(pending / items.length * 100) : 0;
+    const trend = high ? `${high} prioridad alta` : pending ? "Seguimiento comunitario" : "Sin pendientes registrados";
+    return `<article class="insight-card"><div class="insight-card-top"><span class="community-index">0${index + 1}</span><span class="insight-live">${items.some((item) => item.demo) ? "MUESTRA" : "REPORTES"}</span></div><h3>${safe(community)}</h3><p>${items.length} ${items.length === 1 ? "reporte" : "reportes"} registrados</p><div class="insight-meter" aria-label="${pending} reportes pendientes de ${items.length}"><i style="width:${ratio}%"></i></div><div class="insight-card-foot"><strong>${pending} pendientes</strong><span>${safe(trend)}</span></div></article>`;
+  }).join("");
+}
+
 function render() {
   renderMetrics();
   const filtered = visibleReports();
   renderCards(filtered);
   renderPins(reports);
   renderPriority(reports);
+  renderInsights();
 }
 
 function showToast(message) {
@@ -217,12 +231,9 @@ function goToView(view) {
     $("#incidencias").scrollIntoView({ behavior: "smooth", block: "start" });
     $("#search-input").focus({ preventScroll: true });
   } else if (view === "insights") {
-    $("#category-filter").value = "all";
-    $("#incidencias").scrollIntoView({ behavior: "smooth", block: "start" });
-    showToast("Los puntos del mapa usan reportes identificados como demo hasta conectar datos reales.");
+    $("#puntos-criticos").scrollIntoView({ behavior: "smooth", block: "start" });
   } else if (view === "community") {
-    $(".community-callout").scrollIntoView({ behavior: "smooth", block: "center" });
-    showToast("Costa Viva cubre San Jacinto, San Alejo y San Clemente.");
+    $("#comunidades").scrollIntoView({ behavior: "smooth", block: "start" });
   } else window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -356,6 +367,14 @@ async function submitReport(event) {
 }
 
 document.body.addEventListener("click", (event) => {
+  const communityButton = event.target.closest("[data-community-filter]");
+  if (communityButton) {
+    $("#filter-select").value = communityButton.dataset.communityFilter;
+    $("#filter-label").textContent = communityButton.dataset.communityFilter;
+    render();
+    $("#incidencias").scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
   const viewButton = event.target.closest("[data-view]");
   if (viewButton) { goToView(viewButton.dataset.view); return; }
   const actionButton = event.target.closest("[data-action]");
